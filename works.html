@@ -38,29 +38,29 @@
       </div>
     </section>
 
-    <!-- ===== FEATURED: ARIA SVS 3.0 NEXT β ===== -->
+    <!-- ===== FEATURED: ARIA SVS 3.0 NEXT ===== -->
     <section class="section">
       <div class="container">
         <div class="card mint fade-in" style="padding: 34px;">
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <span class="ribbon">NEW RELEASE</span>
-            <span class="tag">3.0 NEXT β</span>
+            <span class="ribbon">正式版</span>
+            <span class="tag">3.0 NEXT</span>
             <span class="tag">Singing Voice Synthesis</span>
             <span class="tag">BOOTH</span>
           </div>
 
           <h2 style="font-family:var(--font-code); font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 14px 0 6px;">
-            ARIA <span style="color:var(--purple);">SVS</span> 3.0 NEXT β
+            ARIA <span style="color:var(--purple);">SVS</span> 3.0 NEXT
           </h2>
           <p style="font-size:1.05rem; color:var(--ink); margin:0 0 18px;">
-            個人開発の歌唱合成エディター。<br />
-            波音リツさんに歌ってもらった歌唱デモもあわせて公開しています。
+            個人開発の歌唱合成エディター。2026/12/25 に正式版になりました。<br />
+            音声モデルは 波音リツ・雅王とらい・FUWA の 3 種類。下の動画は 波音リツ の歌唱デモです。
           </p>
 
           <div class="video-embed" style="margin: 10px 0 22px;">
             <iframe
               src="https://www.youtube.com/embed/bcA56OY0uUo"
-              title="ARIA SVS 3.0 NEXT β — 波音リツ 歌唱デモ"
+              title="ARIA SVS — 波音リツ 歌唱デモ"
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerpolicy="strict-origin-when-cross-origin"
@@ -76,11 +76,15 @@
             </a>
             <a class="link-pill booth" href="https://yui2024.booth.pm/items/8263608" target="_blank" rel="noopener">
               <span class="pill-icon" aria-hidden="true">▸</span>
-              ARIA SVS 3.0 NEXT β 本体 (BOOTH)
+              ARIA SVS 3.0 NEXT 本体 (BOOTH)
             </a>
             <a class="link-pill booth" href="https://yui2024.booth.pm/items/8436200" target="_blank" rel="noopener">
               <span class="pill-icon" aria-hidden="true">▸</span>
               波音リツ 音声モデル (BOOTH)
+            </a>
+            <a class="link-pill booth" href="https://yui2024.booth.pm/" target="_blank" rel="noopener">
+              <span class="pill-icon" aria-hidden="true">▸</span>
+              雅王とらい・FUWA (BOOTH)
             </a>
           </div>
 
@@ -122,7 +126,8 @@
           </div>
 <pre class="terminal-body"><span class="tk-com"># ARIA SVS — technical stack</span>
 
-<span class="tk-key">version</span>    = <span class="tk-str">"3.0 NEXT β"</span>
+<span class="tk-key">version</span>    = <span class="tk-str">"3.0 NEXT"</span>
+<span class="tk-key">voices</span>     = [<span class="tk-str">"波音リツ"</span>, <span class="tk-str">"雅王とらい"</span>, <span class="tk-str">"FUWA"</span>]
 <span class="tk-key">language</span>   = <span class="tk-str">"Python"</span>
 <span class="tk-key">framework</span>  = <span class="tk-str">"PyTorch"</span>
 <span class="tk-key">audio</span>      = [<span class="tk-str">"librosa"</span>, <span class="tk-str">"torchaudio"</span>]
@@ -149,8 +154,8 @@
         <div class="grid cols-2">
           <div class="card pink fade-in">
             <div class="tag-row"><span class="tag tag-hot">AVAILABLE</span><span class="tag">editor</span></div>
-            <h3># ARIA SVS 3.0 NEXT β</h3>
-            <p>個人開発の歌唱合成エディター。BOOTH で配布中です。</p>
+            <h3># ARIA SVS 3.0 NEXT</h3>
+            <p>個人開発の歌唱合成エディター。正式版を BOOTH で配布中です。</p>
             <div class="mt-16">
               <a class="link-pill booth" href="https://yui2024.booth.pm/items/8263608" target="_blank" rel="noopener">
                 <span class="pill-icon" aria-hidden="true">▸</span>BOOTH で見る
@@ -168,14 +173,34 @@
             </div>
           </div>
           <div class="card yellow fade-in">
+            <div class="tag-row"><span class="tag tag-hot">NEW</span><span class="tag">voice model</span></div>
+            <h3># 雅王とらい 音声モデル</h3>
+            <p>2026/12/25 公開の ARIA SVS 用音声モデル。</p>
+            <div class="mt-16">
+              <a class="link-pill booth" href="https://yui2024.booth.pm/" target="_blank" rel="noopener">
+                <span class="pill-icon" aria-hidden="true">▸</span>BOOTH で見る
+              </a>
+            </div>
+          </div>
+          <div class="card mint fade-in">
+            <div class="tag-row"><span class="tag tag-hot">NEW</span><span class="tag">voice model</span></div>
+            <h3># FUWA 音声モデル</h3>
+            <p>2026/12/25 公開の ARIA SVS 用音声モデル。</p>
+            <div class="mt-16">
+              <a class="link-pill booth" href="https://yui2024.booth.pm/" target="_blank" rel="noopener">
+                <span class="pill-icon" aria-hidden="true">▸</span>BOOTH で見る
+              </a>
+            </div>
+          </div>
+          <div class="card fade-in">
             <div class="tag-row"><span class="tag">docs</span></div>
             <h3># 技術メモ</h3>
             <p>設計判断や学習ログを、読み物として少しずつ出していきます。</p>
           </div>
-          <div class="card mint fade-in">
+          <div class="card fade-in">
             <div class="tag-row"><span class="tag">next</span></div>
             <h3># 次の音声モデル</h3>
-            <p>新しい音声モデルも準備中。続報は公式 X で発信します。</p>
+            <p>さらに新しい音声モデルも準備中。続報は公式 X で発信します。</p>
           </div>
         </div>
       </div>
