@@ -4,12 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>yui2024 — Official Site</title>
-  <meta name="description" content="yui2024 の公式サイト。歌唱AI「ARIA SVS」を開発しています。" />
+  <meta name="description" content="歌唱合成エディター「ARIA SVS 3.0 NEXT」を開発する yui2024 の公式サイト。音声モデル 波音リツ・雅王とらい・FUWA を配布中。" />
+  <meta name="theme-color" content="#FF6B9D" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="yui2024" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="yui2024 — Official Site" />
+  <meta property="og:description" content="歌唱合成エディター「ARIA SVS 3.0 NEXT」を開発する yui2024 の公式サイト。音声モデル 波音リツ・雅王とらい・FUWA を配布中。" />
+  <meta property="og:url" content="https://yui202321.github.io/yui2024/" />
+  <meta property="og:image" content="https://yui202321.github.io/yui2024/assets/img/my_account.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@ARIASVSOfficial" />
+  <meta name="twitter:creator" content="@yui202321" />
   <link rel="icon" href="assets/img/my_account.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261125" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227" />
 </head>
 <body>
   <header class="site-header">
@@ -81,7 +92,8 @@ yui2024
 </pre>
           </div>
 
-          <a class="eq-card" href="https://youtu.be/bcA56OY0uUo" target="_blank" rel="noopener" aria-label="波音リツ 歌唱デモを YouTube で見る">
+          <a class="eq-card" href="https://youtu.be/bcA56OY0uUo" target="_blank" rel="noopener" aria-label="波音リツ 歌唱デモを YouTube で見る"
+             data-tracks='[{"name":"波音リツ","id":"bcA56OY0uUo"},{"name":"雅王とらい","id":"f9UDJY3Ds0w"}]'>
             <div class="eq-head">
               <span class="eq-live"><span class="eq-dot"></span>NOW SINGING</span>
               <span class="eq-title">波音リツ 歌唱デモ — ARIA SVS</span>
@@ -169,8 +181,60 @@ yui2024
       </div>
     </section>
 
+    <!-- ===== VOICES ===== -->
+    <section class="section section-alt" id="voices">
+      <div class="container">
+        <h2 class="section-title"><span class="prompt">&gt;</span>Voices</h2>
+        <p class="section-lead">ARIA SVS で歌える音声モデル。サムネイルを押すとその場で再生します。</p>
+
+        <div class="voice-grid">
+          <article class="voice-card pink fade-in">
+            <div class="voice-head">
+              <h3 class="voice-name">波音リツ</h3>
+              <span class="voice-no">voice_01</span>
+            </div>
+            <button class="yt-lite" type="button" data-yt="bcA56OY0uUo" data-title="波音リツ 歌唱デモ" aria-label="波音リツ 歌唱デモを再生">
+              <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="yt-label">demo — 春よ、来い</span>
+            </button>
+            <p>ARIA SVS 最初の音声モデル。3.0 NEXT β の発売記念デモで歌ってもらいました。</p>
+            <div class="link-list">
+              <a class="link-pill booth" href="https://yui2024.booth.pm/items/8436200" target="_blank" rel="noopener"><span class="pill-icon" aria-hidden="true">▸</span>BOOTH</a>
+            </div>
+          </article>
+
+          <article class="voice-card yellow fade-in">
+            <div class="voice-head">
+              <h3 class="voice-name">雅王とらい</h3>
+              <span class="voice-no">voice_02 · NEW</span>
+            </div>
+            <button class="yt-lite" type="button" data-yt="f9UDJY3Ds0w" data-title="雅王とらい 歌唱デモ" aria-label="雅王とらい 歌唱デモを再生">
+              <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="yt-label">demo</span>
+            </button>
+            <p>2026/12/25 公開。3.0 NEXT 正式版と同時リリースの音声モデルです。</p>
+            <div class="link-list">
+              <a class="link-pill booth" href="https://yui2024.booth.pm/" target="_blank" rel="noopener"><span class="pill-icon" aria-hidden="true">▸</span>BOOTH</a>
+            </div>
+          </article>
+
+          <article class="voice-card cyan fade-in">
+            <div class="voice-head">
+              <h3 class="voice-name">FUWA</h3>
+              <span class="voice-no">voice_03 · NEW</span>
+            </div>
+            <div class="yt-soon">demo coming soon</div>
+            <p>2026/12/25 公開。3.0 NEXT 正式版と同時リリースの音声モデルです。</p>
+            <div class="link-list">
+              <a class="link-pill booth" href="https://yui2024.booth.pm/" target="_blank" rel="noopener"><span class="pill-icon" aria-hidden="true">▸</span>BOOTH</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== LATEST NEWS ===== -->
-    <section class="section section-alt">
+    <section class="section">
       <div class="container">
         <h2 class="section-title"><span class="prompt">&gt;</span>Latest</h2>
         <p class="section-lead">最新の動き。</p>
@@ -184,6 +248,7 @@ yui2024
             </h3>
             <p class="timeline-body">
               「ARIA SVS 3.0 NEXT」が正式版になりました。あわせて音声モデル「雅王とらい」「FUWA」を公開しました。
+              <a href="#voices">雅王とらいの歌唱デモ</a>も公開中です。
             </p>
             <div class="tag-row mt-8">
               <span class="tag tag-hot">NEW</span>
@@ -220,7 +285,7 @@ yui2024
 
   <footer class="site-footer">
     <div class="container">
-      <div class="copyright">© 2025 yui2024 — built with ♥ and code</div>
+      <div class="copyright">© 2025–2026 yui2024 — built with ♥ and code</div>
       <div class="socials">
         <a href="https://x.com/yui202321" target="_blank" rel="noopener" class="social" aria-label="X (Twitter)">
           <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.53 3H20.5l-6.5 7.43L21.75 21H15.7l-4.72-6.17L5.6 21H2.63l6.95-7.95L1.9 3h6.2l4.27 5.65L17.53 3zm-1.04 16.2h1.66L7.6 4.7H5.83l10.66 14.5z" fill="currentColor"/></svg>
@@ -230,6 +295,6 @@ yui2024
     </div>
   </footer>
 
-  <script src="assets/js/script.js?v=20261125"></script>
+  <script src="assets/js/script.js?v=20261227"></script>
 </body>
 </html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — yui2024</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#FF6B9D" />
+  <link rel="icon" href="/yui2024/assets/img/my_account.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/yui2024/assets/css/style.css?v=20261227" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/yui2024/" class="brand">
+        <span class="brand-cursor">&gt;</span>
+        <span>yui2024</span>
+        <span class="brand-underscore" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="/yui2024/">Home</a>
+        <a href="/yui2024/about.html">About</a>
+        <a href="/yui2024/works.html">Works</a>
+        <a href="/yui2024/news.html">News</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="notfound">
+      <div class="container">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="title">yui2024 — bash</span>
+          </div>
+<pre class="terminal-body"><span class="tk-prompt">$</span> <span class="tk-fn">open</span> <span id="nfPath">this-page</span>
+<span class="tk-str">bash: 404: page not found</span>
+
+<span class="tk-com"># お探しのページは見つかりませんでした。</span>
+<span class="tk-com"># URL が変わったか、削除された可能性があります。</span>
+
+<span class="tk-prompt">$</span> <span class="brand-underscore" aria-hidden="true"></span>
+</pre>
+        </div>
+        <div class="hero-ctas mt-24">
+          <a href="/yui2024/" class="btn btn-pink">cd ~ (トップへ)</a>
+          <a href="/yui2024/works.html" class="btn btn-ghost">Works →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('nfPath').textContent = location.pathname.replace(/^\/yui2024/, '') || '/';
+  </script>
+</body>
+</html>

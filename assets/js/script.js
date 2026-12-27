@@ -87,7 +87,73 @@
     setTimeout(step, 500);
   }
 
-  // -------- konami-style easter egg: press "y" 3 times to toggle party mode --------
+  // -------- lite youtube: thumbnail first, player on click --------
+  document.querySelectorAll('.yt-lite[data-yt]').forEach((btn) => {
+    const id = btn.dataset.yt;
+    btn.style.backgroundImage = `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+    btn.addEventListener('click', () => {
+      const box = document.createElement('div');
+      box.className = 'yt-lite';
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = btn.dataset.title || 'YouTube video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      box.appendChild(iframe);
+      btn.replaceWith(box);
+      iframe.focus();
+    });
+  });
+
+  // -------- "now singing" card rotates through demos --------
+  const eqCard = document.querySelector('.eq-card[data-tracks]');
+  if (eqCard) {
+    const tracks = JSON.parse(eqCard.dataset.tracks);
+    const title = eqCard.querySelector('.eq-title');
+    let t = 0;
+    const show = (i) => {
+      eqCard.href = `https://youtu.be/${tracks[i].id}`;
+      eqCard.setAttribute('aria-label', `${tracks[i].name} 歌唱デモを YouTube で見る`);
+      title.textContent = `${tracks[i].name} — ARIA SVS 3.0 NEXT`;
+    };
+    show(0);
+    if (tracks.length > 1) {
+      setInterval(() => {
+        if (document.hidden || eqCard.matches(':hover')) return;
+        t = (t + 1) % tracks.length;
+        if (reduceMotion) { show(t); return; }
+        title.classList.add('is-swapping');
+        setTimeout(() => { show(t); title.classList.remove('is-swapping'); }, 250);
+      }, 4500);
+    }
+  }
+
+  // -------- scroll progress + back to top --------
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  const topBtn = document.createElement('button');
+  topBtn.className = 'to-top';
+  topBtn.type = 'button';
+  topBtn.setAttribute('aria-label', 'ページの先頭へ');
+  topBtn.textContent = '↑';
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0 }));
+  document.body.append(bar, topBtn);
+
+  let ticking = false;
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    topBtn.classList.toggle('is-shown', window.scrollY > 600);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  // -------- easter egg: type "yui" to toggle party mode --------
   let buf = '';
   document.addEventListener('keydown', (e) => {
     if (e.key.length !== 1) return;
