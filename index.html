@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261227c" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227d" />
 </head>
 <body>
   <header class="site-header">
@@ -35,6 +35,7 @@
         <a href="index.html" class="is-active">Home</a>
         <a href="about.html">About</a>
         <a href="works.html">Works</a>
+        <a href="singers.html">Singers</a>
         <a href="news.html">News</a>
       </nav>
     </div>
@@ -181,54 +182,25 @@ yui2024
       </div>
     </section>
 
-    <!-- ===== VOICES ===== -->
-    <section class="section section-alt" id="voices">
+    <!-- ===== SINGERS ===== -->
+    <section class="section section-alt" id="singers">
       <div class="container">
-        <h2 class="section-title"><span class="prompt">&gt;</span>Voices</h2>
-        <p class="section-lead">ARIA SVS で歌える音声モデル。サムネイルを押すとその場で再生します。</p>
+        <h2 class="section-title"><span class="prompt">&gt;</span>Singers</h2>
+        <p class="section-lead">ARIA SVS で歌えるシンガーたち。選ぶと詳しく見られます。</p>
 
-        <div class="voice-grid">
-          <article class="voice-card pink fade-in">
-            <div class="voice-head">
-              <h3 class="voice-name">波音リツ</h3>
-              <span class="voice-no">voice_01</span>
-            </div>
-            <button class="yt-lite" type="button" data-yt="bcA56OY0uUo" data-title="波音リツ 歌唱デモ" aria-label="波音リツ 歌唱デモを再生">
-              <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              <span class="yt-label">demo — 春よ、来い</span>
-            </button>
-            <p>ARIA SVS 最初の音声モデル。3.0 NEXT β の発売記念デモで歌ってもらいました。</p>
-            <div class="link-list">
-              <a class="link-pill booth" href="https://yui2024.booth.pm/items/8436200" target="_blank" rel="noopener"><span class="pill-icon" aria-hidden="true">▸</span>BOOTH</a>
-            </div>
-          </article>
-
-          <article class="voice-card yellow fade-in">
-            <div class="voice-head">
-              <h3 class="voice-name">雅王とらい</h3>
-              <span class="voice-no">voice_02 · NEW</span>
-            </div>
-            <button class="yt-lite" type="button" data-yt="f9UDJY3Ds0w" data-title="雅王とらい 歌唱デモ" aria-label="雅王とらい 歌唱デモを再生">
-              <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              <span class="yt-label">demo</span>
-            </button>
-            <p>2026/12/25 公開。3.0 NEXT 正式版と同時リリースの音声モデルです。</p>
-            <div class="link-list">
-              <a class="link-pill booth" href="https://yui2024.booth.pm/" target="_blank" rel="noopener"><span class="pill-icon" aria-hidden="true">▸</span>BOOTH</a>
-            </div>
-          </article>
-
-          <article class="voice-card cyan fade-in">
-            <div class="voice-head">
-              <h3 class="voice-name">FUWA</h3>
-              <span class="voice-no">voice_03 · NEW</span>
-            </div>
-            <div class="yt-soon">demo coming soon</div>
-            <p>2026/12/25 公開。3.0 NEXT 正式版と同時リリースの音声モデルです。</p>
-            <div class="link-list">
-              <a class="link-pill booth" href="https://yui2024.booth.pm/" target="_blank" rel="noopener"><span class="pill-icon" aria-hidden="true">▸</span>BOOTH</a>
-            </div>
-          </article>
+        <div class="singer-cards">
+          <a class="singer-card fade-in" href="singers.html#ritsu" data-singer="ritsu">
+            <span class="singer-card-art face-ritsu" aria-hidden="true"></span>
+            <span class="singer-card-name">波音リツ <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="singer-card fade-in" href="singers.html#torai" data-singer="torai">
+            <span class="singer-card-art face-torai" aria-hidden="true"></span>
+            <span class="singer-card-name">雅王とらい <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="singer-card fade-in" href="singers.html#fuwa" data-singer="fuwa">
+            <span class="singer-card-art face-fuwa" aria-hidden="true"></span>
+            <span class="singer-card-name">FUWA <span aria-hidden="true">→</span></span>
+          </a>
         </div>
       </div>
     </section>
@@ -248,7 +220,7 @@ yui2024
             </h3>
             <p class="timeline-body">
               「ARIA SVS 3.0 NEXT」が正式版になりました。あわせて音声モデル「雅王とらい」「FUWA」を公開しました。
-              <a href="#voices">雅王とらいの歌唱デモ</a>も公開中です。
+              <a href="singers.html#torai">雅王とらいの歌唱デモ</a>も公開中です。
             </p>
             <div class="tag-row mt-8">
               <span class="tag tag-hot">NEW</span>
@@ -295,6 +267,6 @@ yui2024
     </div>
   </footer>
 
-  <script src="assets/js/script.js?v=20261227c"></script>
+  <script src="assets/js/script.js?v=20261227d"></script>
 </body>
 </html>

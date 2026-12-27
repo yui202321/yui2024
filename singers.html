@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Singers — yui2024</title>
+  <meta name="description" content="ARIA SVS で歌えるシンガー、波音リツ・雅王とらい・FUWA の紹介。歌唱デモと音声モデルの入手先。" />
+  <meta name="theme-color" content="#FF6B9D" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="yui2024" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="Singers — yui2024" />
+  <meta property="og:description" content="ARIA SVS で歌えるシンガー、波音リツ・雅王とらい・FUWA の紹介。歌唱デモと音声モデルの入手先。" />
+  <meta property="og:url" content="https://yui202321.github.io/yui2024/singers.html" />
+  <meta property="og:image" content="https://yui202321.github.io/yui2024/assets/img/my_account.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@ARIASVSOfficial" />
+  <meta name="twitter:creator" content="@yui202321" />
+  <link rel="icon" href="assets/img/my_account.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227d" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <span class="brand-cursor">&gt;</span>
+        <span>yui2024</span>
+        <span class="brand-underscore" aria-hidden="true"></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="menu">MENU</button>
+      <nav class="nav" id="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="works.html">Works</a>
+        <a href="singers.html" class="is-active">Singers</a>
+        <a href="news.html">News</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="singers-page">
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">// singers.md</div>
+        <h1><span style="color:var(--pink);">&gt;</span> Singers</h1>
+        <p>ARIA SVS で歌えるシンガーたち。</p>
+      </div>
+    </section>
+
+    <section class="section singers-section">
+      <div class="container">
+        <div class="singer-tabs" role="tablist" aria-label="シンガーを選ぶ">
+          <button class="singer-tab" type="button" role="tab" id="tab-ritsu" aria-controls="ritsu" data-singer="ritsu">
+            <span class="singer-face face-ritsu" aria-hidden="true"></span>
+            <span>波音リツ</span>
+          </button>
+          <button class="singer-tab" type="button" role="tab" id="tab-torai" aria-controls="torai" data-singer="torai">
+            <span class="singer-face face-torai" aria-hidden="true"></span>
+            <span>雅王とらい</span>
+          </button>
+          <button class="singer-tab" type="button" role="tab" id="tab-fuwa" aria-controls="fuwa" data-singer="fuwa">
+            <span class="singer-face face-fuwa" aria-hidden="true"></span>
+            <span>FUWA</span>
+          </button>
+        </div>
+
+        <article class="singer" id="ritsu" role="tabpanel" aria-labelledby="tab-ritsu" data-singer="ritsu">
+          <div class="singer-stage">
+            <span class="singer-bigname" aria-hidden="true">RITSU</span>
+            <img class="singer-art" src="assets/img/ritsu.webp" alt="波音リツ" />
+          </div>
+          <div class="singer-info">
+            <span class="singer-no">singer_01</span>
+            <h2 class="singer-name">波音リツ</h2>
+            <div class="tag-row">
+                <span class="tag">ARIA SVS 音声モデル</span>
+            </div>
+            <button class="yt-lite" type="button" data-yt="bcA56OY0uUo" data-title="波音リツ 歌唱デモ" aria-label="波音リツ 歌唱デモを再生">
+                <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="yt-label">歌唱デモ — 春よ、来い</span>
+              </button>
+            <a class="btn singer-btn" href="https://yui2024.booth.pm/items/8436200" target="_blank" rel="noopener">音声モデルを BOOTH で見る →</a>
+          </div>
+        </article>
+
+        <article class="singer" id="torai" role="tabpanel" aria-labelledby="tab-torai" data-singer="torai">
+          <div class="singer-stage">
+            <span class="singer-bigname" aria-hidden="true">TORAI</span>
+            <img class="singer-art" src="assets/img/torai.webp" alt="雅王とらい" />
+          </div>
+          <div class="singer-info">
+            <span class="singer-no">singer_02</span>
+            <h2 class="singer-name">雅王とらい</h2>
+            <div class="tag-row">
+                <span class="tag">ARIA SVS 音声モデル</span>
+                <span class="tag">2026.12.25 公開</span>
+            </div>
+            <button class="yt-lite" type="button" data-yt="f9UDJY3Ds0w" data-title="雅王とらい 歌唱デモ" aria-label="雅王とらい 歌唱デモを再生">
+                <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="yt-label">歌唱デモ</span>
+              </button>
+            <a class="btn singer-btn" href="https://yui2024.booth.pm/" target="_blank" rel="noopener">BOOTH ショップを見る →</a>
+          </div>
+        </article>
+
+        <article class="singer" id="fuwa" role="tabpanel" aria-labelledby="tab-fuwa" data-singer="fuwa">
+          <div class="singer-stage">
+            <span class="singer-bigname" aria-hidden="true">FUWA</span>
+            <img class="singer-art" src="assets/img/fuwa.png" alt="FUWA" />
+          </div>
+          <div class="singer-info">
+            <span class="singer-no">singer_03</span>
+            <h2 class="singer-name">FUWA</h2>
+            <div class="tag-row">
+                <span class="tag">ARIA SVS 音声モデル</span>
+                <span class="tag">2026.12.25 公開</span>
+            </div>
+            <div class="yt-soon">歌唱デモはまだありません</div>
+            <a class="btn singer-btn" href="https://yui2024.booth.pm/" target="_blank" rel="noopener">BOOTH ショップを見る →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="copyright">© 2025–2026 yui2024 — built with ♥ and code</div>
+      <div class="socials">
+        <a href="https://x.com/yui202321" target="_blank" rel="noopener" class="social" aria-label="X (Twitter)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.53 3H20.5l-6.5 7.43L21.75 21H15.7l-4.72-6.17L5.6 21H2.63l6.95-7.95L1.9 3h6.2l4.27 5.65L17.53 3zm-1.04 16.2h1.66L7.6 4.7H5.83l10.66 14.5z" fill="currentColor"/></svg>
+          <span>@yui202321</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js?v=20261227d"></script>
+</body>
+</html>

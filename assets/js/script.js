@@ -111,10 +111,50 @@
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.allowFullscreen = true;
       box.appendChild(iframe);
+      box.stopVideo = () => box.replaceWith(btn);
       btn.replaceWith(box);
       iframe.focus();
     });
   });
+
+  // -------- singer tabs --------
+  const tabs = [...document.querySelectorAll('.singer-tab')];
+  if (tabs.length) {
+    const panels = [...document.querySelectorAll('.singer')];
+    const section = document.querySelector('.singers-section');
+    const selectSinger = (id) => {
+      section.dataset.singer = id;
+      tabs.forEach((tab) => {
+        const on = tab.dataset.singer === id;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== id;
+        if (panel.hidden) panel.querySelector('div.yt-lite')?.stopVideo();
+      });
+    };
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      return panels.some((p) => p.id === id) ? id : panels[0].id;
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        selectSinger(tab.dataset.singer);
+        history.replaceState(null, '', '#' + tab.dataset.singer);
+      });
+      tab.addEventListener('keydown', (e) => {
+        const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!move) return;
+        e.preventDefault();
+        const next = tabs[(i + move + tabs.length) % tabs.length];
+        next.focus();
+        next.click();
+      });
+    });
+    window.addEventListener('hashchange', () => selectSinger(fromHash()));
+    selectSinger(fromHash());
+  }
 
   // -------- "now singing" card rotates through demos --------
   const eqCard = document.querySelector('.eq-card[data-tracks]');
