@@ -163,100 +163,10 @@
   }, { passive: true });
   onScroll();
 
-  // -------- wave background: lines swell around the pointer, clicks send ripples --------
-  const canvas = document.createElement('canvas');
-  canvas.className = 'wave-bg';
-  canvas.setAttribute('aria-hidden', 'true');
-  document.body.prepend(canvas);
-  const ctx = canvas.getContext('2d');
-  const waveColors = ['#FF6B9D', '#4ECDC4', '#F2C230', '#7B2CBF'];
-  const GAP = 44;
-  const STEP = 12;
-  const pointer = { x: 0, y: 0, tx: 0, ty: 0, energy: 0, seen: false };
-  let ripples = [];
-  let W = 0;
-  let H = 0;
-  let clock = 0;
-  let last = 0;
-  let raf = 0;
-
-  const drawWaves = () => {
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineWidth = 1.6;
-    ctx.globalAlpha = 0.38;
-    for (let row = 0, base = GAP / 2; base < H + GAP; row++, base += GAP) {
-      ctx.strokeStyle = waveColors[row % waveColors.length];
-      ctx.beginPath();
-      for (let x = 0; x <= W + STEP; x += STEP) {
-        let y = base + Math.sin(x * 0.006 + clock * 0.7 + row * 0.55) * 7;
-        if (pointer.seen) {
-          const dx = x - pointer.x;
-          const dy = base - pointer.y;
-          const near = Math.exp(-(dx * dx + dy * dy) / 42000);
-          y += Math.sin(dx * 0.045 - clock * 5) * near * (20 + pointer.energy * 42);
-        }
-        for (const r of ripples) {
-          const off = Math.hypot(x - r.x, base - r.y) - r.age * 460;
-          y += Math.sin(off * 0.06) * Math.exp(-(off * off) / 5000) * 26 * (1 - r.age / 1.8);
-        }
-        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    }
-  };
-
-  const frame = (now) => {
-    const dt = Math.min((now - last) / 1000, 0.05);
-    last = now;
-    clock += dt;
-    const follow = 1 - Math.exp(-dt * 9);
-    pointer.x += (pointer.tx - pointer.x) * follow;
-    pointer.y += (pointer.ty - pointer.y) * follow;
-    pointer.energy *= Math.exp(-dt * 1.8);
-    ripples.forEach((r) => { r.age += dt; });
-    ripples = ripples.filter((r) => r.age < 1.8);
-    drawWaves();
-    raf = requestAnimationFrame(frame);
-  };
-
-  const syncWaves = () => {
-    cancelAnimationFrame(raf);
-    if (motion && !document.hidden) {
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
-    } else {
-      drawWaves();
-    }
-  };
-
-  const resizeWaves = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawWaves();
-  };
-
-  const movePointer = (e) => {
-    if (!motion) return;
-    if (!pointer.seen) {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.seen = true;
-    } else {
-      const speed = Math.hypot(e.clientX - pointer.tx, e.clientY - pointer.ty);
-      pointer.energy = Math.min(1, pointer.energy + speed / 500);
-    }
-    pointer.tx = e.clientX;
-    pointer.ty = e.clientY;
-  };
-  window.addEventListener('pointermove', movePointer, { passive: true });
+  // -------- notes fly out on click --------
+  const noteColors = ['#FF6B9D', '#4ECDC4', '#F2C230', '#7B2CBF'];
   window.addEventListener('pointerdown', (e) => {
     if (!motion) return;
-    movePointer(e);
-    ripples = [...ripples.slice(-3), { x: e.clientX, y: e.clientY, age: 0 }];
     for (let i = 0; i < 5; i++) {
       const note = document.createElement('span');
       note.className = 'click-note';
@@ -264,15 +174,13 @@
       note.textContent = i % 2 ? '♫' : '♪';
       note.style.left = e.clientX + 'px';
       note.style.top = e.clientY + 'px';
-      note.style.color = waveColors[i % waveColors.length];
+      note.style.color = noteColors[i % noteColors.length];
       note.style.setProperty('--dx', Math.round((i - 2) * 36 + (Math.random() - 0.5) * 24) + 'px');
       note.style.setProperty('--dy', Math.round(-70 - Math.random() * 50) + 'px');
       document.body.append(note);
       setTimeout(() => note.remove(), 1000);
     }
   }, { passive: true });
-  window.addEventListener('resize', resizeWaves);
-  document.addEventListener('visibilitychange', syncWaves);
 
   const motionBtn = document.createElement('button');
   motionBtn.type = 'button';
@@ -286,14 +194,11 @@
     try { localStorage.setItem(MOTION_KEY, motion ? 'on' : 'off'); } catch {}
     document.documentElement.classList.toggle('motion-off', !motion);
     labelMotion();
-    syncWaves();
     if (motion) runTypewriter();
   });
   labelMotion();
   document.body.append(motionBtn);
 
-  resizeWaves();
-  syncWaves();
   if (motion) runTypewriter();
 
   // -------- easter egg: type "yui" to toggle party mode --------

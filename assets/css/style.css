@@ -52,19 +52,9 @@ body {
   background-attachment: fixed;
   min-height: 100vh;
   overflow-x: hidden;
-  position: relative;
-  z-index: 0;
 }
 
-/* -------- wave background -------- */
-.wave-bg {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
-}
+/* -------- click notes + motion toggle -------- */
 .click-note {
   position: fixed;
   z-index: 90;
@@ -333,7 +323,7 @@ img { max-width: 100%; display: block; }
   padding: 72px 0;
   position: relative;
 }
-.section-alt { background: rgba(255, 243, 234, .7); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.section-alt { background: var(--bg-alt); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
 
 .section-title {
   font-family: var(--font-code);
