@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261227d" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261228a" />
 </head>
 <body>
   <header class="site-header">
@@ -42,10 +42,11 @@
   </header>
 
   <main>
-    <section class="page-hero">
+    <section class="page-hero ph-works">
       <div class="container">
+        <img class="ph-art ph-torai-art" src="assets/img/torai.webp" alt="" />
         <div class="eyebrow">// works.md</div>
-        <h1><span style="color:var(--pink);">&gt;</span> Works</h1>
+        <h1><span class="prompt">&gt;</span> Works</h1>
         <p>作ったもの・配布中のもの。</p>
       </div>
     </section>
@@ -231,21 +232,32 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="copyright">© 2025–2026 yui2024 — built with ♥ and code</div>
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-name"><span>&gt;</span> yui2024</div>
+        <p>歌う AI を、もっと自由に。</p>
+        <div class="footer-faces">
+        <a href="singers.html#ritsu" data-singer="ritsu" aria-label="波音リツ"><span class="singer-face face-ritsu"></span></a>
+        <a href="singers.html#torai" data-singer="torai" aria-label="雅王とらい"><span class="singer-face face-torai"></span></a>
+        <a href="singers.html#fuwa" data-singer="fuwa" aria-label="FUWA"><span class="singer-face face-fuwa"></span></a>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="フッターメニュー">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="works.html">Works</a>
+        <a href="singers.html">Singers</a>
+        <a href="news.html">News</a>
+      </nav>
       <div class="socials">
-        <a href="https://x.com/ARIASVSOfficial" target="_blank" rel="noopener" class="social" aria-label="ARIA SVS official X">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.53 3H20.5l-6.5 7.43L21.75 21H15.7l-4.72-6.17L5.6 21H2.63l6.95-7.95L1.9 3h6.2l4.27 5.65L17.53 3zm-1.04 16.2h1.66L7.6 4.7H5.83l10.66 14.5z" fill="currentColor"/></svg>
-          <span>@ARIASVSOfficial</span>
-        </a>
-        <a href="https://x.com/yui202321" target="_blank" rel="noopener" class="social" aria-label="X (Twitter)">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.53 3H20.5l-6.5 7.43L21.75 21H15.7l-4.72-6.17L5.6 21H2.63l6.95-7.95L1.9 3h6.2l4.27 5.65L17.53 3zm-1.04 16.2h1.66L7.6 4.7H5.83l10.66 14.5z" fill="currentColor"/></svg>
-          <span>@yui202321</span>
-        </a>
+        <a href="https://x.com/yui202321" target="_blank" rel="noopener" class="social" aria-label="X @yui202321"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.53 3H20.5l-6.5 7.43L21.75 21H15.7l-4.72-6.17L5.6 21H2.63l6.95-7.95L1.9 3h6.2l4.27 5.65L17.53 3zm-1.04 16.2h1.66L7.6 4.7H5.83l10.66 14.5z"/></svg><span>@yui202321</span></a>
+        <a href="https://x.com/ARIASVSOfficial" target="_blank" rel="noopener" class="social" aria-label="X @ARIASVSOfficial"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.53 3H20.5l-6.5 7.43L21.75 21H15.7l-4.72-6.17L5.6 21H2.63l6.95-7.95L1.9 3h6.2l4.27 5.65L17.53 3zm-1.04 16.2h1.66L7.6 4.7H5.83l10.66 14.5z"/></svg><span>@ARIASVSOfficial</span></a>
+        <a href="https://yui2024.booth.pm/" target="_blank" rel="noopener" class="social"><span>BOOTH ショップ</span></a>
       </div>
     </div>
+    <div class="container copyright">© 2025–2026 yui2024 — built with ♥ and code</div>
   </footer>
 
-  <script src="assets/js/script.js?v=20261227d"></script>
+  <script src="assets/js/script.js?v=20261228a"></script>
 </body>
 </html>

@@ -234,12 +234,18 @@
     try { localStorage.setItem(MOTION_KEY, motion ? 'on' : 'off'); } catch {}
     document.documentElement.classList.toggle('motion-off', !motion);
     labelMotion();
-    if (motion) runTypewriter();
   });
   labelMotion();
   document.body.append(motionBtn);
 
-  if (motion) runTypewriter();
+  // start typing when the terminal comes into view
+  if (tw && 'IntersectionObserver' in window) {
+    new IntersectionObserver((entries, io) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      if (motion) runTypewriter();
+    }, { threshold: 0.3 }).observe(tw);
+  }
 
   // -------- easter egg: type "yui" to toggle party mode --------
   let buf = '';
